@@ -46,6 +46,9 @@ def test_invoice_includes_customer_and_order_details(client):
         "order_id": order["id"],
         "customer_email": "buyer@example.com",
         "status": "paid",
+        "subtotal": order["total"],
+        "discount_amount": 0,
+        "coupon_code": None,
         "lines": [
             {
                 "description": product["name"],

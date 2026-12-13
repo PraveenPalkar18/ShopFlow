@@ -28,6 +28,15 @@ Register a normal user through `POST /auth/register`, sign in with
 Set `SHOPFLOW_ADMIN_PASSWORD` before startup to change the local seeded admin
 password. Never expose this demo configuration publicly.
 
+## Coupons
+
+Admins can create percentage or fixed-amount coupons with optional UTC expiry
+and redemption limits using `POST /coupons`. Customers apply a coupon by
+including `{"coupon_code": "SAVE10"}` in `POST /orders`; checkout records the
+discount and exposes the subtotal, discount, and coupon code in order and
+invoice responses. Fixed discounts are capped at the cart subtotal, and a
+100% percentage discount creates a free order without a payment charge.
+
 ## Repository scenarios
 
 This repository includes twelve independent scenario branches and fixtures.

@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.models import Product, User
-from app.routers import auth, cart, orders, products
+from app.routers import auth, cart, coupons, orders, products
 from app.security import hash_password
 
 logging.basicConfig(
@@ -17,6 +17,7 @@ app = FastAPI(title="ShopFlow Order Management API", version="1.0.0")
 app.include_router(auth.router)
 app.include_router(products.router)
 app.include_router(cart.router)
+app.include_router(coupons.router)
 app.include_router(orders.router)
 
 

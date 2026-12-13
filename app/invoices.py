@@ -3,6 +3,7 @@ from app.models import Order
 
 
 def build_invoice(order: Order) -> dict:
+    redemption = order.coupon_redemption
     lines = [
         {
             "description": item.product_name,
@@ -16,6 +17,17 @@ def build_invoice(order: Order) -> dict:
         "order_id": order.id,
         "customer_email": order.user.email,
         "status": order.status,
+        "subtotal": (
+            format_money(redemption.subtotal)
+            if redemption is not None
+            else format_money(order.total)
+        ),
+        "discount_amount": (
+            format_money(redemption.discount_amount)
+            if redemption is not None
+            else 0
+        ),
+        "coupon_code": redemption.code if redemption is not None else None,
         "lines": lines,
         "total": format_money(order.total),
     }
